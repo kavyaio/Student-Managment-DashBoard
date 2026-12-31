@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+<body>
+    <h1>Student List</h1>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Age</th>
+                <th>Marks</th>
+                <th>Performance</th>
+                <th>Fees Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% student.forEach(s => { %>
+                <tr>
+                    <td><%= s.id %></td>
+                    <td>
+    <a href="/students/<%= s.id %>"><%= s.name %></a></td>
+
+                    <td><%= s.course %></td>
+                    <td><%= s.age %></td>
+                    <td><%= s.marks %></td>
+
+                   
+                    <td>
+                        <% if (s.marks >= 80) { %>
+                            Excellent
+                        <% } else if (s.marks >= 50) { %>
+                            Average
+                        <% } else { %>
+                            Needs Improvement
+                        <% } %>
+                    </td>
+                    
+                    <td>
+                        <% if (s.feesPaid) { %>
+                            Paid
+                        <% } else { %>
+                            Pending
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>

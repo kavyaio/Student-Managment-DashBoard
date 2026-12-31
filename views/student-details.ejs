@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= s.name %> - Details</title>
+</head>
+<body>
+    <h1>Student Details</h1>
+
+    <p><strong>Student ID:</strong> <%= s.id %></p>
+    <p><strong>Name:</strong> <%= s.name %></p>
+    <p><strong>Course:</strong> <%= s.course %></p>
+    <p><strong>Age:</strong> <%= s.age %></p>
+    <p><strong>Marks:</strong> <%= s.marks %></p>
+
+    <p>
+        <strong>Performance:</strong>
+        <% if (s.marks >= 80) { %>
+            Excellent
+        <% } else if (s.marks >= 50) { %>
+            Average
+        <% } else { %>
+            Needs Improvement
+        <% } %>
+    </p>
+
+    <p>
+        <strong>Fees Status:</strong>
+        <%= s.feesPaid ? "Paid" : "Pending" %>
+    </p>
+
+    <br>
+    <a href="/students">← Back to All Students</a>
+</body>
+</html>

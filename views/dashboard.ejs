@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD</title>
+</head>
+<body>
+    <h1>TOTAL NUMBER OF STUDENT : <%= student.length %></h1>
+
+    <% 
+        let pcount = 0, fcount = 0;
+        for (let i = 0; i < student.length; i++) {
+            if (student[i].feesPaid) {
+                pcount++;
+            } else {
+                fcount++;
+            }
+        }
+    %>
+
+    <h1>DISPLAY TOTAL NUMBER OF STUDENT WHO PAID FEES:- <%= pcount %></h1>
+    <h1>DISPLAY TOTAL NUMBER OF STUDENT WHO HAVE NOT PAID FEES:- <%= fcount %></h1>
+</body>
+</html>
+    
