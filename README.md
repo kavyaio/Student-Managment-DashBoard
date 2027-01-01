@@ -2,6 +2,20 @@
 
 A Node.js, Express, and EJS project for an institute administrator to review student records, fee payments, and academic performance. This README follows the project brief in [Notion](https://app.notion.com/p/447e5b32676080d5828cdb0c38ab1007) and describes what is currently implemented in the source.
 
+## Screenshots
+
+### Dashboard
+
+![Enrollment totals, fee payments and student marks](docs/screenshots/dashboard.png)
+
+### Student list
+
+![Student directory with courses, marks, performance and fee status](docs/screenshots/students.png)
+
+### Student details
+
+![Student profile for Priya Verma with course, age, marks and pending fees](docs/screenshots/student-details.png)
+
 ## Features currently implemented
 
 - `GET /` renders the dashboard with the total number of students and counts for paid and pending fees.
