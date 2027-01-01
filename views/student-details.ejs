@@ -1,36 +1,28 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= s.name %> - Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= s.name %> | Campus</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Student Details</h1>
-
-    <p><strong>Student ID:</strong> <%= s.id %></p>
-    <p><strong>Name:</strong> <%= s.name %></p>
-    <p><strong>Course:</strong> <%= s.course %></p>
-    <p><strong>Age:</strong> <%= s.age %></p>
-    <p><strong>Marks:</strong> <%= s.marks %></p>
-
-    <p>
-        <strong>Performance:</strong>
-        <% if (s.marks >= 80) { %>
-            Excellent
-        <% } else if (s.marks >= 50) { %>
-            Average
-        <% } else { %>
-            Needs Improvement
-        <% } %>
-    </p>
-
-    <p>
-        <strong>Fees Status:</strong>
-        <%= s.feesPaid ? "Paid" : "Pending" %>
-    </p>
-
-    <br>
-    <a href="/students">← Back to All Students</a>
+    <%- include("partial/navbar", { page: "students" }) %>
+    <main>
+        <a href="/students">&larr; All students</a>
+        <section class="hero">
+            <small>Student ID #<%= s.id %></small>
+            <h1><%= s.name %></h1>
+            <%= s.course %>
+        </section>
+        <h2>Student details</h2>
+        <dl class="panel">
+            <div><dt>Age</dt><dd><%= s.age %></dd></div>
+            <div><dt>Marks</dt><dd><%= s.marks %>/100</dd></div>
+            <div><dt>Performance</dt><dd><%- include("partial/performance") %></dd></div>
+            <div><dt>Fees</dt><dd><%- include("partial/status") %></dd></div>
+        </dl>
+    </main>
+    <%- include("partial/footer") %>
 </body>
 </html>

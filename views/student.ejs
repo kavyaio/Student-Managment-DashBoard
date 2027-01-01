@@ -1,57 +1,40 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students | Campus</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Student List</h1>
-
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Course</th>
-                <th>Age</th>
-                <th>Marks</th>
-                <th>Performance</th>
-                <th>Fees Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% student.forEach(s => { %>
-                <tr>
-                    <td><%= s.id %></td>
-                    <td>
-    <a href="/students/<%= s.id %>"><%= s.name %></a></td>
-
-                    <td><%= s.course %></td>
-                    <td><%= s.age %></td>
-                    <td><%= s.marks %></td>
-
-                   
-                    <td>
-                        <% if (s.marks >= 80) { %>
-                            Excellent
-                        <% } else if (s.marks >= 50) { %>
-                            Average
-                        <% } else { %>
-                            Needs Improvement
-                        <% } %>
-                    </td>
-                    
-                    <td>
-                        <% if (s.feesPaid) { %>
-                            Paid
-                        <% } else { %>
-                            Pending
-                        <% } %>
-                    </td>
-                </tr>
-            <% }) %>
-        </tbody>
-    </table>
+    <%- include("partial/navbar", { page: "students" }) %>
+    <main>
+        <small>Directory</small>
+        <h1>Students</h1>
+        <div class="panel" tabindex="0" role="region" aria-label="Student directory">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Name</th><th>Course</th><th>Age</th>
+                        <th>Marks</th><th>Performance</th><th>Fees</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% student.forEach(s => { %>
+                        <tr>
+                            <td>#<%= s.id %></td>
+                            <th scope="row"><a href="/students/<%= s.id %>"><%= s.name %></a></th>
+                            <td><%= s.course %></td>
+                            <td><%= s.age %></td>
+                            <td><%= s.marks %></td>
+                            <td><%- include("partial/performance", { s }) %></td>
+                            <td><%- include("partial/status", { s }) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <%- include("partial/footer") %>
 </body>
 </html>

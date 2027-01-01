@@ -1,26 +1,37 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DASHBOARD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Campus</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>TOTAL NUMBER OF STUDENT : <%= student.length %></h1>
-
-    <% 
-        let pcount = 0, fcount = 0;
-        for (let i = 0; i < student.length; i++) {
-            if (student[i].feesPaid) {
-                pcount++;
-            } else {
-                fcount++;
-            }
-        }
-    %>
-
-    <h1>DISPLAY TOTAL NUMBER OF STUDENT WHO PAID FEES:- <%= pcount %></h1>
-    <h1>DISPLAY TOTAL NUMBER OF STUDENT WHO HAVE NOT PAID FEES:- <%= fcount %></h1>
+    <%- include("partial/navbar", { page: "dashboard" }) %>
+    <main>
+        <% const paid = student.filter(s => s.feesPaid).length %>
+        <section class="hero">
+            <small>Administration</small>
+            <h1>Dashboard</h1>
+            <a class="button" href="/students">View students &rarr;</a>
+        </section>
+        <div class="stats">
+            <article>Total students<strong><%= student.length %></strong></article>
+            <article>Fees paid<strong class="paid"><%= paid %></strong></article>
+            <article>Fees pending<strong class="pending"><%= student.length - paid %></strong></article>
+        </div>
+        <h2>Academic performance</h2>
+        <section class="panel">
+            <% student.forEach(s => { %>
+                <a class="row" href="/students/<%= s.id %>">
+                    <span><%= s.name %></span>
+                    <meter aria-label="Marks" max="100" value="<%= s.marks %>"></meter>
+                    <b><%= s.marks %>/100</b> &rsaquo;
+                </a>
+            <% }) %>
+            <% if (!student.length) { %><p>No students enrolled.</p><% } %>
+        </section>
+    </main>
+    <%- include("partial/footer") %>
 </body>
 </html>
-    

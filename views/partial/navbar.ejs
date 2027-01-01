@@ -1,0 +1,12 @@
+﻿<header>
+    <nav>
+        <a class="brand" href="/">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="#5745d9"/>
+                <path fill="white" d="M4 15l14-7 14 7-14 7zM10 20l8 4 8-4v5q-8 6-16 0zM29 18h2v8h-2z"/>
+            </svg>Campus
+        </a>
+        <a href="/" <%- page === "dashboard" ? 'aria-current="page"' : '' %>>Dashboard</a>
+        <a href="/students" <%- page === "students" ? 'aria-current="page"' : '' %>>Students</a>
+    </nav>
+</header>

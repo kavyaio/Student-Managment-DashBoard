@@ -12,7 +12,7 @@ A Node.js, Express, and EJS project for an institute administrator to review stu
 
 ## Notion brief checklist
 
-The brief also asks for at least six students and at least three additional student records, reusable navbar and footer EJS partials, and an external stylesheet served with `express.static()`. Those items are **not implemented in the current source yet**: there are three sample student records, and the partials and stylesheet are not wired into the application.
+All pages use shared navigation and footer partials and public/style.css served by Express. The sample data still contains three students.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ The brief also asks for at least six students and at least three additional stud
 The repository intentionally does not include `package.json`, a lockfile, or installed dependencies. Install Express and EJS locally, then start the server:
 
 ```bash
-npm install --no-save express ejs
+npm install
 node app.js
 ```
 
