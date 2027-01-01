@@ -21,7 +21,7 @@ All pages use shared navigation and footer partials and public/style.css served 
 
 ## Run locally
 
-The repository intentionally does not include `package.json`, a lockfile, or installed dependencies. Install Express and EJS locally, then start the server:
+Install dependencies and start the server:
 
 ```bash
 npm install
